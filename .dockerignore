@@ -1,0 +1,18 @@
+$dockerIgnore = @'
+.git
+.github
+node_modules
+vendor
+public/storage
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+bootstrap/cache/*
+'@
+
+[System.IO.File]::WriteAllText(
+    (Join-Path (Get-Location) '.dockerignore'),
+    $dockerIgnore,
+    (New-Object System.Text.UTF8Encoding($false))
+)
